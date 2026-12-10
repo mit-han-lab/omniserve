@@ -326,7 +326,7 @@ inline __device__ void applyBiasRopeUpdateKVCacheCompute(T *QKV, T *Q, KVCacheBu
         // on-the-fly quantization and scaling factor calculation
         float k_max, v_max, k_min, v_min, cur_k_scale_orig_quant, cur_v_scale_orig_quant, cur_k_zeros, cur_v_zeros;
         // printf("$$$Modified$$$");
-        if (valid_kv_cache_pos)
+        if (valid_kv_cache_pos && (head_idx == kv_head_idx * qheads_per_kv_head))
         {
             if constexpr (ENABLE_ZEROS)
             {
