@@ -49,6 +49,12 @@ def parse_args(args=None):
 
 
 def scorer_e(dataset, predictions, answers, lengths, all_classes):
+    if not (len(predictions) == len(answers) == len(lengths)):
+        raise ValueError(
+            f"{dataset}: LongBench-E needs one answer list and length per prediction "
+            f"(got {len(predictions)} predictions, {len(answers)} answer lists, "
+            f"and {len(lengths)} lengths)"
+        )
     scores = {"0-4k": [], "4-8k": [], "8k+": []}
     for prediction, ground_truths, length in zip(predictions, answers, lengths):
         score = 0.0
